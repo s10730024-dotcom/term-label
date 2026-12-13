@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>時代語籤｜《咬文嚼字》2011–2026 流行語靈籤館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #f6efe2;
+      --bg-card: #fffaf0;
+      --red-temple: #a93226;
+      --red-dark: #7b241c;
+      --gold: #c69738;
+      --gold-light: #ebd6a2;
+      --ink: #241e1c;
+      --ink-muted: #6b5e58;
+      --border: #d8c7ab;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(198,151,56,0.12), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(169,50,38,0.08), transparent 45%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .serif { font-family: 'Noto Serif TC', serif; }
+
+    header {
+      text-align: center;
+      padding: 2.2rem 1rem 1.4rem;
+      border-bottom: 2px double var(--border);
+      background: linear-gradient(to bottom, rgba(169,50,38,0.06), transparent);
+    }
+
+    .badge-top {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: var(--red-temple);
+      border: 1px solid var(--red-temple);
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      color: var(--red-dark);
+      letter-spacing: 0.12em;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(60, 40, 20, 0.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .controls-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--red-temple);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .tag-btn {
+      background: #f1e7d5;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tag-btn:hover {
+      border-color: var(--gold);
+      color: var(--red-dark);
+      background: #faefd9;
+    }
+
+    /* 籤筒區 */
+    .shrine-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.2rem 0 0.6rem;
+    }
+
+    .tube-wrap {
+      position: relative;
+      width: 130px;
+      height: 170px;
+      margin-bottom: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .sticks-bundle {
+      position: absolute;
+      top: 12px;
+      display: flex;
+      gap: 5px;
+      z-index: 1;
+    }
+
+    .stick {
+      width: 9px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--red-temple) 0 18px, #e3c28d 18px 100%);
+      border-radius: 4px 4px 0 0;
+      border: 1px solid #b5925d;
+      transform-origin: bottom center;
+    }
+    .stick:nth-child(1) { transform: rotate(-12deg) translateY(6px); }
+    .stick:nth-child(2) { transform: rotate(-5deg) translateY(2px); }
+    .stick:nth-child(3) { transform: rotate(2deg); }
+    .stick:nth-child(4) { transform: rotate(9deg) translateY(4px); }
+    .stick:nth-child(5) { transform: rotate(15deg) translateY(8px); }
+
+    .tube-body {
+      position: relative;
+      z-index: 2;
+      width: 100px;
+      height: 118px;
+      background: linear-gradient(135deg, #8e281e, #5e1812);
+      border-radius: 10px 10px 18px 18px;
+      border: 3px solid var(--gold);
+      box-shadow: inset 0 6px 12px rgba(0,0,0,0.35), 0 10px 20px rgba(90,25,18,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tube-label {
+      writing-mode: vertical-rl;
+      font-family: 'Noto Serif TC', serif;
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      border: 1px solid rgba(235,214,162,0.5);
+      padding: 0.45rem 0.25rem;
+      border-radius: 4px;
+    }
+
+    .shaking {
+      animation: shakeTube 0.25s ease-in-out infinite;
+    }
+
+    @keyframes shakeTube {
+      0% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-8deg) translateY(-6px); }
+      50% { transform: rotate(0deg) translateY(-2px); }
+      75% { transform: rotate(8deg) translateY(-7px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-temple), var(--red-dark));
+      color: #fff;
+      border: 2px solid var(--gold);
+      padding: 0.85rem 2.2rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(169,50,38,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(169,50,38,0.38); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--red-dark);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #faefd9; border-color: var(--gold); }
+
+    /* 籤詩結果卡 */
+    .result-section {
+      display: none;
+      animation: fadeUp 0.45s ease-out;
+    }
+    .result-section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slip-card {
+      background: #fffdf8;
+      border: 3px double var(--red-temple);
+      border-radius: 14px;
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slip-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .slip-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .luck-badge {
+      padding: 0.25rem 0.9rem;
+      border-radius: 6px;
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+    .luck-上上 { background: #a93226; color: #ffeaa7; }
+    .luck-上吉 { background: #c0392b; color: #fff; }
+    .luck-中吉 { background: #c69738; color: #fff; }
+    .luck-中平 { background: #6b7280; color: #fff; }
+    .luck-下下 { background: #2c3e50; color: #ecf0f1; }
+
+    .slip-main {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .slip-main { grid-template-columns: 1fr; }
+    }
+
+    .buzzword-box {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: linear-gradient(180deg, rgba(169,50,38,0.05), rgba(198,151,56,0.08));
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .buzzword-year {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: var(--red-temple);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .buzzword-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .stamp {
+      display: inline-block;
+      margin-top: 0.8rem;
+      border: 2px solid var(--red-temple);
+      color: var(--red-temple);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.15rem 0.45rem;
+      transform: rotate(-4deg);
+      opacity: 0.85;
+    }
+
+    .poem-box {
+      padding: 0.5rem 0.5rem;
+    }
+
+    .poem-lines {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--red-dark);
+      line-height: 2;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 0.9rem;
+      background: #fcf6e8;
+      border-left: 4px solid var(--red-temple);
+      border-right: 4px solid var(--red-temple);
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .wish-echo {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      background: #f5ecdc;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+
+    .explain-box {
+      font-size: 0.96rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .explain-label {
+      font-weight: 700;
+      color: var(--red-temple);
+    }
+
+    .slip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: center;
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bwei-box {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      background: #f8f1e2;
+      text-align: center;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .bwei-box.show { display: block; }
+
+    /* 歷史紀錄與圖鑑 */
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .history-chip {
+      font-size: 0.82rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: #f3ead9;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .history-chip:hover { background: #faefd9; border-color: var(--red-temple); }
+
+    /* Modal 圖鑑 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 15, 10, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-content {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 820px;
+      max-height: 86vh;
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1rem 1.3rem;
+      background: var(--red-dark);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-toolbar {
+      padding: 0.85rem 1.3rem;
+      display: flex;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      background: #f9f2e4;
+    }
+
+    .modal-body {
+      padding: 1rem 1.3rem;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .dex-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .dex-item:hover { transform: translateY(-2px); border-color: var(--red-temple); }
+
+    .dex-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+    .dex-word {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      padding: 1rem;
+    }
+
+    #exportCanvas { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge-top">2011–2026 時代詞彙靈籤</div>
+    <h1>時代語籤．咬文嚼字靈籤館</h1>
+    <p class="subtitle">收錄《咬文嚼字》十六年共 160 則年度十大流行語，以時代熱詞為鏡，為您指點迷津</p>
+  </header>
+
+  <main class="container">
+    <!-- 求籤控制台 -->
+    <section class="panel">
+      <div class="controls-grid">
+        <div>
+          <label for="wishInput">心中所求之事（選填）</label>
+          <input type="text" id="wishInput" maxlength="40" placeholder="例：今年轉職順利嗎？這週該不該躺平？" />
+        </div>
+        <div>
+          <label for="yearFilter">指定語籤年代</label>
+          <select id="yearFilter">
+            <option value="all">全部年份（2011–2026 共 160 籤）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-tags">
+        <button class="tag-btn" data-wish="問今日運勢">今日運勢</button>
+        <button class="tag-btn" data-wish="問事業與職場發展">事業職場</button>
+        <button class="tag-btn" data-wish="問財運與投資方向">財運投資</button>
+        <button class="tag-btn" data-wish="問感情與人際關係">感情人際</button>
+        <button class="tag-btn" data-wish="問AI時代的自我定位">AI 時代定位</button>
+      </div>
+
+      <div class="shrine-stage">
+        <div class="tube-wrap" id="tubeWrap">
+          <div class="sticks-bundle">
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+            <div class="stick"></div>
+          </div>
+          <div class="tube-body">
+            <div class="tube-label">時代語籤</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="drawBtn">誠心搖籤</button>
+          <button class="btn-secondary" id="openDexBtn">瀏覽 160 籤全圖鑑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 籤詩結果 -->
+    <section class="panel result-section" id="resultSection">
+      <div class="slip-card">
+        <div class="slip-header">
+          <div class="slip-meta" id="slipMeta">第 001 籤 · 2026 年度第 1 名</div>
+          <div class="luck-badge" id="luckBadge">上上籤</div>
+        </div>
+
+        <div class="wish-echo" id="wishEcho" style="display:none;"></div>
+
+        <div class="slip-main">
+          <div class="buzzword-box">
+            <div class="buzzword-year" id="buzzwordYear">《咬文嚼字》2026 年度流行語</div>
+            <div class="buzzword-title" id="buzzwordTitle">詞元</div>
+            <div class="stamp">時代印記．正版語籤</div>
+          </div>
+
+          <div class="poem-box">
+            <div class="poem-lines" id="poemLines"></div>
+            <div class="explain-box">
+              <span class="explain-label">【語源與解籤】</span>
+              <span id="explainText"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bwei-box" id="bweiBox"></div>
+
+        <div class="slip-actions">
+          <button class="btn-secondary" id="bweiBtn">🌙 擲筊請示確認</button>
+          <button class="btn-secondary" id="copyBtn">📋 複製籤詩文字</button>
+          <button class="btn-secondary" id="downloadBtn">🖼️ 下載籤詩圖卡</button>
+          <button class="btn-secondary" id="redrawBtn">🔄 再求一籤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最近求籤紀錄 -->
+    <section class="panel" id="historyPanel" style="display:none;">
+      <label>近期所求語籤（點擊可重溫）</label>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer>
+    收錄依據：《咬文嚼字》編輯部 2011–2026 年度「十大流行語」榜單 · 僅供文化娛樂與心靈啟發參考
+  </footer>
+
+  <!-- 圖鑑 Modal -->
+  <div class="modal-backdrop" id="dexModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <strong class="serif">《咬文嚼字》2011–2026 全 160 籤圖鑑</strong>
+        <button class="modal-close" id="closeDexBtn">&times;</button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="text" id="dexSearch" placeholder="搜尋流行語或關鍵字（如：AI、躺平、錦鯉...）" />
+        <select id="dexYearSelect" style="width: 150px;">
+          <option value="all">全部年份</option>
+        </select>
+      </div>
+      <div class="modal-body" id="dexBody"></div>
+    </div>
+  </div>
+
+  <canvas id="exportCanvas" width="800" height="1060"></canvas>
+
+  <script>
+    // 格式: [年份, 該年排名, 流行語, 吉凶, 四句五言籤詩, 語源典故與解籤]
+    const FORTUNES = [
+      // === 2026 ===
+      [2026,1,"詞元","上上","微毫聚滄海，語料化千金。莫道細微處，時來算力深。","譯自 Token，AI處理資訊的最小語意單元。象徵積沙成塔，莫輕視眼前微小累積，終將成大器。宜持續迭代｜忌眼高手低。"],
+      [2026,2,"手搓","上吉","慢工出細活，匠心勝機巧。雙手自有道，不隨模板飄。","AI模板氾濫時代，手工完成反顯珍貴。凡事親力親為、注入個人靈魂與誠意，必能脫穎而出。宜用心打磨｜忌敷衍交差。"],
+      [2026,3,"××友好型","上吉","春風拂萬物，所遇皆相宜。制度添暖意，貴人在咫尺。","意指設計與環境對特定對象高度包容便利。近期人際與環境順遂，多釋出善意將收穫雙贏。宜主動協作｜忌剛愎自用。"],
+      [2026,4,"新大眾××","中吉","萬眾共執筆，煙火亦成詩。莫懼無名輩，潮聲正當時。","技術賦權下人人皆可創作共享（如新大眾文藝）。別低估自己的表達力，走入群眾必有迴響。宜勇敢發聲｜忌閉門造車。"],
+      [2026,5,"夯爆了","上上","氣勢如長虹，才華正出圈。萬事皆就緒，此行必非凡。","意為好到極致、強到頂點。運勢正處高點，實力與口碑雙雙爆發，大膽展現你的亮點吧！宜乘勝追擊｜忌過度謙虛。"],
+      [2026,6,"不燒心","上吉","寧選真材貴，不圖廉價憂。行事守規矩，心安路自修。","源自AI短劇熱梗，引申為靠譜、不踩雷。面對選擇時切莫貪小便宜，選穩妥可靠的方案最安心。宜重質不重量｜忌因小失大。"],
+      [2026,7,"中國購物開箱（China Haul）","中吉","遠客攜歡喜，開箱見奇珍。跨境通四海，收穫總如春。","海外博主熱衷開箱中國好物。代表跨界交流、遠方訊息或新嘗試將帶來意外驚喜。宜開拓視野｜忌畫地自限。"],
+      [2026,8,"大結果","上吉","安眠即福報，準點亦功勳。平凡皆碩果，知足勝千金。","年輕人將睡好覺、順利下班都戲稱為拿到「大結果」。提醒你微小而安穩的日常收穫，本身就是上等福氣。宜知足常樂｜忌盲目攀比。"],
+      [2026,9,"一人公司","中吉","單騎闖江湖，智械助長風。身輕好轉舵，獨行亦從容。","「單人＋AI工具」的超級個體模式。近期適合獨立作業、輕裝上陣，善用工具即可一夫當關。宜自主決策｜忌依賴他人。"],
+      [2026,10,"中式DNA覺醒","上吉","冷飲換熱茶，血脈自覺醒。回歸根本處，養生又養心。","指對中式傳統生活與審美產生共鳴（如保溫杯泡枸杞）。順應身體與內心的真實需求，慢下來最養人。宜順應節氣｜忌熬夜透支。"],
+
+      // === 2025 ===
+      [2025,1,"韌性","上上","狂風吹不折，曲而能再伸。歷經波瀾後，根基倍添深。","指抵禦外部衝擊、迅速恢復的可持續能力。目前或許有些壓力，但你的抗壓與回彈力極強，終將穩中有進。宜堅持長線｜忌輕言放棄。"],
+      [2025,2,"具身智能","上吉","空想難成事，落地方為真。知行合一處，靈光化作神。","具有物理載體、能與環境交互的智能體。告訴你光在腦中盤算不夠，必須把想法付諸實際行動。宜動手實踐｜忌紙上談兵。"],
+      [2025,3,"蘇超","中吉","草根聚熱血，綠茵起歡聲。莫問出身低，眾志可傾城。","江蘇城市足球聯賽火爆出圈。顯示團隊熱忱與在地連結能量強大，接地氣的努力也能創造奇蹟。宜揪團合作｜忌孤軍奮戰。"],
+      [2025,4,"赛博對賬","中平","隔屏曾相猜，對賬見真章。坦誠消偏見，資訊自通暢。","中美網民跨文化交流生活帳本。提醒你別聽信片面傳言，與對方直接坦誠核對事實，誤解自會冰釋。宜換位溝通｜忌道聽塗說。"],
+      [2025,5,"數字游民","中吉","四海皆為家，雲端辦公忙。打破方寸地，自在覓遠方。","藉遠距技術自由流動的工作生活型態。適合打破地理或思維框架，嘗試更彈性的生活方式。宜調整節奏｜忌墨守成規。"],
+      [2025,6,"谷子","中吉","千金難買樂，所愛即心安。微物藏深意，悅己最開顏。","Goods音譯，指二次元周邊消費經濟。偶爾為純粹的熱愛買單能帶來好心情，但記得量力而為。宜適度悅己｜忌過度消費。"],
+      [2025,7,"預制××","中平","凡事預則立，效率固堪誇。切莫全套版，留白始生花。","提前製備、標準化產出。做足事前準備能省時省力，但情感與創意別太過公式化。宜未雨綢繆｜忌千篇一律。"],
+      [2025,8,"活人感","上吉","完美如塑像，真實最動心。帶點煙火氣，自有貴人尋。","相較於AI精緻假象，真實生動的人味更珍貴。別害怕展現小缺點，真誠自然正是你最大的魅力。宜展現真我｜忌過度包裝。"],
+      [2025,9,"××基礎，××不基礎","中吉","常規打底色，妙筆點靈光。反差生趣味，平凡亦生香。","透過對比混搭創造驚喜的生活公式。在守住基本盤的前提下，大膽加入一點個人創意吧！宜穩中求變｜忌全盤打翻。"],
+      [2025,10,"從從容容、游刃有餘，匆匆忙忙、連滾帶爬","中平","遇事不慌張，步履自生風。若然心先亂，滾爬亦無功。","源自議會質詢金句。此籤提醒你「心態決定狀態」，把行程排鬆一點，才能穩住陣腳從容應對。宜提前規劃｜忌臨時抱佛腳。"],
+
+      // === 2024 ===
+      [2024,1,"數智化","上吉","算力生智慧，數據引前程。舊業添新翼，乘風萬里行。","數位化與智能化融合。工作與學習善用新工具與數據思維，效率將大幅躍升。宜擁抱新知｜忌故步自封。"],
+      [2024,2,"智能向善","上上","科技雖無語，仁心可作燈。行善方致遠，正道福自增。","強調技術發展須以人為本。無論能力多強，秉持善良與誠信行事，好運與貴人自然相隨。宜守正道｜忌投機取巧。"],
+      [2024,3,"未來產業","上吉","眼光放長遠，新芽正待春。莫戀眼前利，佈局勝千軍。","代表前瞻性、長期成長的新領域。現在看似還未爆發的種子，只要方向對了，未來大有可為。宜投資自我｜忌短視近利。"],
+      [2024,4,"city不city","中吉","步履添時髦，處處皆風景。換個好心情，日常亦摩登。","形容是否時髦、有活力、讓人開心。今天不妨穿得亮眼一點，找件讓自己覺得很「city」的小事去享受。宜轉換心境｜忌死氣沉沉。"],
+      [2024,5,"硬控","中平","眼目難移處，心神被牽牢。莫教瑣事困，抽身始逍遙。","形容被某事物強烈吸引、控制注意力。小心別被手機短影音或無謂情緒硬控太久，該收回專注力了。宜斷網專注｜忌沉迷分心。"],
+      [2024,6,"水靈靈地×××","上吉","朝露潤青荷，靈動自生光。莫管旁人語，鮮活赴遠方。","形容生動鮮活、毫不扭捏的狀態。用最精神飽滿的姿態去面對挑戰，清澈坦率自然討喜。宜精神抖擻｜忌拖泥帶水。"],
+      [2024,7,"班味","下下","眉間鎖疲倦，案牘累心神。速去尋風月，洗盡此身塵。","形容上班過度消耗產生的疲態。神明提醒你班味太重啦！再忙也要抽空散步、放空，別讓工作吞噬生活。宜休養生息｜忌連軸加班。"],
+      [2024,8,"鬆弛感","上上","雲捲雲舒際，心寬海亦平。不爭反得勝，自在最長情。","面對壓力仍能從容應對的優雅心態。放掉緊繃的執念，該你的自然會流向你，輕鬆反而表現更好。宜順其自然｜忌過度焦慮。"],
+      [2024,9,"銀髮力量","上吉","莫道桑榆晚，老驥志猶存。薑還是老辣，前輩有餘溫。","長輩在社會中持續發光發熱。近期多向資深前輩或家中長輩請益，往往能獲得極為受用的提點。宜敬老請益｜忌年少輕狂。"],
+      [2024,10,"小孩哥/小孩姐","上吉","年少懷絕技，初生不畏虎。莫以資歷論，後生亦可師。","形容年齡雖小卻才華驚人的孩子。保持孩童般的好奇心與衝勁，也別輕忽身邊年輕後輩的創意。宜虛心學習｜忌倚老賣老。"],
+
+      // === 2023 ===
+      [2023,1,"新質生產力","上上","創新破舊局，質變在今朝。不再拚苦力，智取上雲霄。","以科技創新為主導的先進生產力。告訴你不能再用老方法硬拚，升級思維與工具才是破局關鍵。宜創新突破｜忌低效勤奮。"],
+      [2023,2,"雙向奔赴","上上","你行九十九，我亦踏春來。兩心相照處，花自並蒂開。","雙方互相珍惜、朝彼此努力。無論感情或合作夥伴，這段關係正處於良性互動，主動一點就有好結果。宜真誠回應｜忌單方面索取。"],
+      [2023,3,"人工智能大模型","上吉","萬卷胸中藏，問答瞬息間。善借東風力，何愁路道艱。","具備強大理解生成能力的AI模型。遇到難題別單打獨鬥，善用先進工具與廣博資源能幫你節省大半功夫。宜借力使力｜忌閉門苦思。"],
+      [2023,4,"村超","中吉","田間起歡呼，熱愛無高下。只要全心赴，偏鄉亦芳華。","貴州鄉村足球超級聯賽。只要充滿熱情與純粹初心，即使起點不高，也能吸引眾人目光。宜投入熱愛｜忌嫌棄起點低。"],
+      [2023,5,"特種兵式旅遊","中平","日行三百里，打卡莫停蹄。風景雖看遍，亦須顧腳底。","高強度密集打卡的旅遊方式。行動力十足是好事，但注意別把自己行程塞得太滿，小心體力透支。宜效率行動｜忌過度疲勞。"],
+      [2023,6,"顯眼包","中吉","人海獨出眾，自帶歡樂風。偶爾顯真趣，反成眾所寵。","指在人群中特別突出、有趣可愛的人。不必刻意隱藏自己的與眾不同，適度展現幽默感反而招人喜歡。宜大方表現｜忌過度張揚。"],
+      [2023,7,"搭子","中吉","各取所好聚，輕社交最宜。無壓相伴行，飯香茶亦甜。","低壓力的精準陪伴關係（如飯搭子）。不必強求事事深度綁定，找個志同道合的夥伴一起吃飯做事就很愉快。宜輕裝結伴｜忌過度依附。"],
+      [2023,8,"多巴胺××","上吉","色彩點亮眼，歡愉自心生。多添一分亮，陰霾掃無痕。","指帶來正向愉悅感的事物。最近若覺得生活悶了點，換件亮色衣服、吃頓美食，主動製造快樂因子吧。宜製造快樂｜忌沉溺灰暗。"],
+      [2023,9,"情緒價值","上吉","良言三冬暖，傾聽勝黃金。能慰他人心，福報自來尋。","能給人帶來舒適愉悅感受的能力。人際交往中多給對方肯定與理解，好人緣與好機會就會源源不絕。宜溫暖待人｜忌冷言冷語。"],
+      [2023,10,"質疑××，理解××，成為××","中平","年少曾輕狂，歲月教低頭。換位方知難，成長在後頭。","從不解到認同的心境轉變。對眼前某些人事物感到困惑時，不妨多給點時間，也許未來你會明白其中苦心。宜寬容沉澱｜忌武斷批評。"],
+
+      // === 2022 ===
+      [2022,1,"踔厲奮發、勇毅前行","上上","振衣起雄風，步履堅如鐵。面前雖有山，勇毅終能越。","精神振奮、勇敢堅定地前進。目標既已明確，就別再左顧右盼，大步向前必有豐碩成果。宜堅定果斷｜忌猶豫退縮。"],
+      [2022,2,"中國式現代化","上吉","不抄他人譜，自闢自家路。穩健步步高，終能成大數。","走適合自身國情與特色的發展道路。不必盲從別人的成功模板，按自己的節奏與優勢發展才最穩妥。宜獨立思考｜忌盲目跟風。"],
+      [2022,3,"新賽道","上吉","舊路人擁擠，轉角見晴川。及早換賽道，領跑在人先。","指新興的發展領域與方向。如果在原本的領域感到窒息，或許是時候看看旁邊的新機會了。宜勇敢轉型｜忌死守紅海。"],
+      [2022,4,"大白","中平","素衣披風雨，默默護安康。辛苦雖難免，終見日月光。","指抗疫期間的醫護與志願者。這段時間你可能承擔了較多責任與防護壓力，辛苦了，請記得也要照顧自己。宜守望相助｜忌忽視健康。"],
+      [2022,5,"煙火氣","上吉","燈火夜市暖，湯熱飯香濃。人間至味處，平淡見真情。","指市井生活的溫暖生機。把目光拉回日常三餐與身邊家人朋友，這份踏實感能治癒你所有的不安。宜享受生活｜忌好高騖遠。"],
+      [2022,6,"天花板","上上","技藝臻化境，同輩難望項。已是頂峰客，更思破穹蒼。","形容某領域的最高水準。你的實力或當前的成果已非常出色，繼續保持自信，你就是自己的標竿！宜發揮專長｜忌妄自菲薄。"],
+      [2022,7,"拿捏","上吉","進退有分寸，輕重自了然。四兩撥千斤，局勢手中懸。","對分寸與局勢的精準掌控。只要拿捏好做事與說話的尺度，看似棘手的事情也能輕鬆化解。宜掌握分寸｜忌操之過急。"],
+      [2022,8,"雪糕刺客","下下","表象皆平易，結帳始驚心。處世防暗箭，問價要分明。","表面平價實則昂貴的隱藏消費。提醒你近期簽約、消費或做決定前務必看清細節與隱形成本，以免破財受驚。宜仔細核對｜忌糊塗買單。"],
+      [2022,9,"精神內耗","下下","千思皆無益，自困方寸間。放下無謂憂，天地自然寬。","自己與自己過度拉扯產生的消耗。想太多只會更累，與其在腦中反覆排練，不如馬上睡一覺或先做一件小事。宜果斷停止胡思｜忌自我折磨。"],
+      [2022,10,"沉浸式","中吉","一心入畫境，忘卻世間塵。專注方成事，投入自有神。","全神貫注於當下體驗。無論讀書、工作還是談戀愛，專注投入當下能讓你獲得極高的成就感與樂趣。宜專心致志｜忌三心二意。"],
+
+      // === 2021 ===
+      [2021,1,"百年未有之大變局","中平","潮汐正改道，乾坤在轉輪。亂世藏機遇，穩者得先春。","指時代格局的深刻演變。大環境變化快速，保持彈性與警覺，不變應萬變或順勢調整都能站穩腳步。宜審時度勢｜忌一成不變。"],
+      [2021,2,"小康","上吉","衣食皆豐足，心安夢亦甜。不求奢華極，平穩勝神仙。","生活寬裕安康的理想狀態。近期財務與生活運勢穩健向上，雖非一夜暴富，卻是令人安心的好光景。宜穩健理財｜忌貪得無厭。"],
+      [2021,3,"趕考","中平","試卷方展開，筆墨須留神。莫問前程遠，答好眼下題。","面臨考驗與檢視的時刻。接下來可能會有面試、考核或重要關卡，準備充分、平常心應考便能過關。宜認真備考｜忌心存僥倖。"],
+      [2021,4,"雙減","中吉","卸下千斤擔，還原少年心。少做無用功，留力育真金。","減輕過重負擔。是時候為自己的日程或壓力做「減法」了，刪掉不必要的人情與內耗，你會更輕鬆。宜做減法｜忌貪多嚼不爛。"],
+      [2021,5,"碳達峰，碳中和","上吉","有進亦有守，收支要平衡。綠色永續道，長久福源生。","追求排放與吸收的動態平衡。無論金錢花費、精力輸出或環保減碳，懂得「收支平衡」就能長治久安。宜永續經營｜忌透支未來。"],
+      [2021,6,"野性消費","中平","豪情一時湧，傾囊挺所衷。熱情固可嘉，荷包亦須顧。","出於感動或支持而爆發的非理性消費。支持喜歡的事物很棒，但衝動過後還是要留意一下月底的帳單喔。宜熱情行善｜忌衝動刷卡。"],
+      [2021,7,"破防","中平","忽聞觸心語，防線瞬間崩。淚落亦無妨，真情顯其中。","心理防線被某種情緒或事件擊破。最近情感可能較敏感，允許自己脆弱一下，抒發過後心會更強大。宜適度抒懷｜忌強顏歡笑。"],
+      [2021,8,"雞娃","下下","望子成龍切，反教苗欲枯。鬆手給空間，各自有前途。","過度逼迫孩子或自己拚命上進。對自己或身邊的人要求太緊繃了！給彼此一點喘息的空間吧。宜適度放手｜忌過度逼迫。"],
+      [2021,9,"躺平","中平","暫停無謂捲，臥看白雲飛。蓄力非放棄，休整再相隨。","退出過度競爭、降低物慾的消極抵抗。累了就先躺平充充電吧！不跟無意義的消耗較勁，也是一種智慧。宜休整蓄力｜忌長期消沉。"],
+      [2021,10,"元宇宙","中吉","虛實相交錯，奇境任遨遊。莫忘現實地，方能築高樓。","虛擬與現實融通的數位空間。腦中有很多天馬行空的構想與機會，記得要找方法跟現實連結才好落地。宜發揮創意｜忌脫離現實。"],
+
+      // === 2020 ===
+      [2020,1,"人民至上，生命至上","上上","萬金難買命，健康是第一。護好此身在，何愁無福基。","把生命與健康置於最高位。這支籤最暖心：無論發生什麼，平安健康就是最大的贏家，萬事以安全為先。宜珍愛身心｜忌冒險逞強。"],
+      [2020,2,"逆行者","上吉","眾人皆退處，獨君向難行。雖是風雪路，終見玉壺冰。","危難時刻迎難而上的勇者。你的付出與勇氣眾人都看在眼裡，這份擔當將為你贏得極高的敬重與回報。宜勇於擔當｜忌臨陣退縮。"],
+      [2020,3,"颯","上上","清風揚衣袖，俐落展英姿。不落俗套裡，行止正合時。","形容帥氣俐落、瀟灑有氣場。今天做決定就該如此乾脆俐落，展現你的自信與專業，帥氣拿下目標！宜果斷行事｜忌婆婆媽媽。"],
+      [2020,4,"後浪","上吉","長江後浪湧，奔騰入大海。天地任君翔，青春正風采。","象徵充滿活力與希望的新生代。機會正屬於敢想敢衝的新生力量，別懷疑自己的潛力，放心去闖吧。宜大膽嘗試｜忌畏首畏尾。"],
+      [2020,5,"神獸","中平","小小頑皮客，鬧得滿屋春。耐心引導之，終成棟樑身。","家長對居家上網課孩子的戲稱。近期身邊可能有些調皮難搞的小狀況或人際考驗，多點耐心與幽默就能搞定。宜耐心溝通｜忌大動肝火。"],
+      [2020,6,"直播帶貨","中吉","鏡頭連四海，好物莫深藏。大方來吆喝，口碑自飛揚。","線上即時推薦銷售。酒香也怕巷子深，有好點子、好作品別默默藏著，勇敢推銷展示給大家看吧！宜主動曝光｜忌默默無聞。"],
+      [2020,7,"雙循環","中吉","內修堅實底，外拓廣交遊。內外皆流轉，財源滾滾留。","內外兼修、互促循環。既要鞏固身邊原有的基本盤，也要適度向外拓展新資源，兩者兼顧運勢最旺。宜內外兼修｜忌顧此失彼。"],
+      [2020,8,"打工人","中平","早起迎朝露，勤勉為三餐。加油打工人，努力必不酸。","勞動者的自嘲與自勉。雖然工作有時辛苦，但每一分踏實付出的汗水都不會白費，記得對自己說聲加油！宜腳踏實地｜忌怨天尤人。"],
+      [2020,9,"內卷","下下","同池爭寸水，空耗千般力。何如跳出圈，另覓好天地。","過度惡性競爭導致收益遞減。你正陷入無意義的消耗戰中，硬拚只會更累，快思考差異化或換個方向！宜尋求差異化｜忌惡性競爭。"],
+      [2020,10,"凡爾賽文學","中平","欲揚先抑語，暗藏得意情。低調行實事，莫惹眾人評。","看似抱怨實則炫耀的話術。說話溝通還是真誠樸實些比較討喜，低調分享喜悅更能留住好人緣。宜真誠低調｜忌迂迴炫耀。"],
+
+      // === 2019 ===
+      [2019,1,"文明互鑑","上吉","他山之石好，可以攻吾玉。開放納百川，智慧更豐足。","不同文化交流互相借鏡。多聽聽不同背景朋友的意見，跨領域學習會為你帶來意想不到的靈感。宜開放包容｜忌排斥異己。"],
+      [2019,2,"區塊鏈","中吉","環環相扣緊，契諾寫分明。誠信作基石，合作自能成。","去中心化、不可篡改的共識技術。強調「信用」與「透明度」，只要白紙黑字、講求誠信，合作便穩固。宜信守承諾｜忌口頭空話。"],
+      [2019,3,"硬核","上上","不靠花架子，全憑真功夫。實力硬如鐵，何懼風浪阻。","指實力強勁、風格硬朗且不妥協。這是一個憑真本事說話的時刻，你有足夠底氣應付難關！宜展現實力｜忌華而不實。"],
+      [2019,4,"融梗","中平","借花來獻佛，終非自家春。原創方長久，莫作抄書人。","拼湊他人創意梗。與其複製模仿別人的路數，不如靜下心來找出屬於自己的原創點子，才能走得遠。宜獨立原創｜忌抄襲敷衍。"],
+      [2019,5,"××千萬條，××第一條","中平","道路千萬條，安全第一條。行車與處事，規範莫輕拋。","源自《流浪地球》金句。提醒你無論眼前多急多誘人，底線、安全與規則永遠要放在第一位。宜遵守規範｜忌僥倖違規。"],
+      [2019,6,"檸檬精","下下","看人得意處，心頭泛酸意。莫羨他人好，專心耕自己。","自嘲容易羨慕嫉妒別人。羨慕別人的成果容易讓自己失衡，把注意力拉回自己的節奏，你也能發光。宜欣賞自己｜忌嫉妒比較。"],
+      [2019,7,"996","下下","早九至晚九，週六未得休。身體非鐵鑄，過勞禍根留。","指超長工時制度。神明鄭重警告你工時太長、壓力過載了，再拚也要顧好睡眠與健康。宜準時下班｜忌過勞硬撐。"],
+      [2019,8,"我太難/南了","下下","前路雖坎坷，咬牙亦須過。苦盡甘來時，回首笑風波。","對生活艱難的自嘲嘆息。承認現在確實有點難，哭完嘆完之後擦乾眼淚，最壞的關頭很快就會過去。宜尋求支援｜忌獨自硬扛。"],
+      [2019,9,"我不要你覺得，我要我覺得","中平","獨斷雖省事，久必失人心。多聽眾人議，方能成大音。","源自強勢霸道語錄。做決定時別太一意孤行，多聽聽身邊人的真實想法，事情會進行得更順利。宜廣納建言｜忌固執己見。"],
+      [2019,10,"霸凌主義","下下","恃強凌弱者，終必遭反噬。遇惡須堅拒，守禮莫欺人。","指不講道理、以強欺弱的行徑。提醒你既要遠離職場或人際中的強勢霸凌，自己也別無意中傷了別人。宜勇敢說不｜忌得勢欺人。"],
+
+      // === 2018 ===
+      [2018,1,"命運共同體","上上","同舟共濟處，風雨亦同行。彼此相扶持，百事皆可成。","利益與共、休戚相關的連結。現在不是單打獨鬥的時候，照顧好團隊與伴侶的利益，大家一起贏！宜團結共好｜忌自私拆台。"],
+      [2018,2,"錦鯉","上上","池中紅鯉躍，鴻運當頭照。無心插柳處，好運自然到。","象徵極佳好運氣。恭喜！你就是今天的幸運錦鯉，心想事成的機率極高，快去把握眼前機會吧！宜大膽許願｜忌錯失良機。"],
+      [2018,3,"店小二","上吉","笑臉迎客來，服務最周全。細心解人憂，貴客自然連。","指貼心周到的服務精神。無論對客戶、同事或家人，多一分主動貼心的服務意識，好回報隨後就到。宜貼心服務｜忌態度冷漠。"],
+      [2018,4,"教科書式","上吉","一招一式準，堪為眾人師。規範做得好，無懈可擊之。","指表現極度標準、堪稱典範。按部就班把專業做到極致，你就能交出一份教科書級的漂亮成績單。宜精益求精｜忌馬虎了事。"],
+      [2018,5,"官宣","上吉","佳音正欲發，正式告諸君。喜事藏不住，光明又正大。","正式公開宣布好消息（多指喜事戀情）。適合確認關係、公開新計畫或正式啟動某件事，大方公告吧！宜正式推進｜忌曖昧不明。"],
+      [2018,6,"確認過眼神","上吉","茫茫人海中，一眼便相知。默契不需言，遇對良緣時。","憑眼神就能確認彼此的契合。人際與感情上有望遇到極有默契的人，多留意身邊眼神交會的瞬間。宜信任直覺｜忌過度防備。"],
+      [2018,7,"退群","下下","一言不合去，拂袖斷交遊。關係宜珍惜，切莫輕離流。","退出群組或合作關係。近期溝通容易擦槍走火，切忌因一時情緒做出決裂或退出的決定。宜冷靜溝通｜忌衝動斷聯。"],
+      [2018,8,"佛系","中平","有緣自然聚，無緣莫強求。心靜如止水，得失不掛頭。","不爭不搶、隨緣淡然的處世態度。有些事急也沒用，保持佛系心態不強求，反而更自在舒心。宜隨遇而安｜忌強求執著。"],
+      [2018,9,"巨嬰","下下","年歲雖已長，心智猶未開。凡事靠己力，莫待他人抬。","指心理不成熟、過度以自我為中心的人。提醒自己獨立解決問題，也記得遠離那些只會索取的情緒巨嬰。宜成熟擔當｜忌推卸責任。"],
+      [2018,10,"杠精","下下","為反對而反，空惹口舌爭。退步海天闊，少與無謂爭。","指為了抬槓而故意唱反調的人。今天別在網路或現實中跟人無意義抬槓，贏了嘴皮卻輸了心情。宜閉嘴微笑｜忌爭強好勝。"],
+
+      // === 2017 ===
+      [2017,1,"不忘初心","上上","莫忘來時路，最初那顆心。塵埃落定後，終不負光陰。","牢記最初的理想與本意。遇到迷茫時，回頭想想自己當初為什麼出發，答案自然會清晰起來。宜堅守本心｜忌迷失方向。"],
+      [2017,2,"砥礪奮進","上吉","寶劍磨礪出，梅花苦寒香。雖經小波折，奮進自輝煌。","經歷磨練並努力向前。眼前的困難只是磨刀石，只要你肯咬牙繼續往前衝，成功就在不遠處。宜越挫越勇｜忌半途而廢。"],
+      [2017,3,"共享","上吉","資源大家分，快樂加倍增。共贏同發展，路廣門自開。","共同使用與分享資源。別把好東西或點子獨自藏私，懂得與人共享資源，反而能換來更多助力。宜大方分享｜忌自私獨佔。"],
+      [2017,4,"有溫度","上吉","文字暖人心，處事帶柔情。冰冷規矩外，善意最長青。","指富有同理心與人情味。在講求效率的同時，別忘了給身邊的人多一點溫暖與問候。宜體貼關懷｜忌冷漠刻薄。"],
+      [2017,5,"流量","中吉","人潮聚集處，聲名自遠播。紅極須思慎，莫教虛名惑。","指關注度與人氣。近期你的能見度不錯，容易受到關注，但記得用真內容接住這波流量。宜展現亮點｜忌博取眼球。"],
+      [2017,6,"可能×××假×××","下下","眼前多迷霧，真假須細辨。莫被假象騙，看清再出手。","源自「我可能複習了假書」等調侃。代表近期資訊混雜、計畫易有變數，重要事情務必再三確認真偽！宜仔細查證｜忌輕信盲從。"],
+      [2017,7,"油膩","下下","自大招人厭，圓滑反失真。保持清爽氣，謙遜最迷人。","指世故油滑、缺乏分寸或自命不凡。提醒自己少說教、多傾聽，保持清爽真誠與學習心才不會變油膩。宜清爽自省｜忌好為人師。"],
+      [2017,8,"尬","中平","冷場空氣凝，笑意強擠出。與其硬撐場，不如自然處。","指尷尬、不自然的場面。今天與人交談若感到氣場不合，不必硬找話題，適時留白或微笑帶過即可。宜自然從容｜忌硬撐社交。"],
+      [2017,9,"懟","中平","直話雖痛快，鋒芒易傷人。有理不在高，婉轉更服人。","指當面反駁或回嗆。心裡有氣想吐露很正常，但表達立場時收斂一點鋒芒，效果會比硬碰硬好。宜就事論事｜忌惡語傷人。"],
+      [2017,10,"打call","上吉","台下掌聲響，全心為你喝。身邊有粉絲，勇敢去發光。","為喜歡的人事物加油助威。近期你會獲得朋友或家人的大力支持，你也別吝嗇給身邊人鼓掌喔！宜互相打氣｜忌孤芳自賞。"],
+
+      // === 2016 ===
+      [2016,1,"洪荒之力","上上","潛能全爆發，如水決堤出。此行無保留，必得滿堂彩。","源自傅園慧受訪名言，指極限潛能。你體內蘊藏的爆發力正在甦醒，放手一搏吧，成果絕對超乎預期！宜全力以赴｜忌保留實力。"],
+      [2016,2,"吃瓜群眾","中平","冷眼看熱鬧，是非莫沾身。瓜雖甜可口，管好自家門。","指旁觀不表態的大眾。身邊若有八卦或紛爭，當個安靜的吃瓜群眾看戲就好，千萬別跳進去攪和。宜明哲保身｜忌捲入是非。"],
+      [2016,3,"工匠精神","上上","精雕復細琢，一藝守終生。不求快與多，完美自有聲。","專注細節、追求極致的職人態度。不急著求快，把眼前的作品或工作打磨到最好，價值自然會被看見。宜精雕細琢｜忌粗製濫造。"],
+      [2016,4,"小目標","上吉","登高自卑起，千里始足下。先定小目標，步步皆可達。","指切實可行的階段性目標。先別被大目標嚇到，把它拆解成今天就能完成的小目標，做完就是勝利！宜拆解目標｜忌空想億萬。"],
+      [2016,5,"一言不合就××","中平","脾氣來得急，轉瞬便翻臉。凡事緩三秒，莫教衝動牽。","指毫無徵兆突然發作或採取行動。今天情緒起伏可能較快，遇到不順心先深呼吸三秒再回應。宜情緒穩定｜忌脾氣暴衝。"],
+      [2016,6,"友誼的小船，說翻就翻","下下","輕舟遇小浪，稍不慎便傾。交友須用心，說話莫太輕。","指友誼脆弱、說斷就斷。近期跟好友或搭檔相處要多留心對方的感受，一句無心的玩笑可能造成誤會。宜用心經營｜忌口無遮攔。"],
+      [2016,7,"供給側","中吉","源頭先理順，貨真價自高。內功修好了，客源自然招。","從供給端優化結構與品質。與其煩惱別人怎麼選，不如先把自己的專業能力與服務品質提升起來。宜打磨內功｜忌只顧行銷。"],
+      [2016,8,"葛優躺","中平","頹然斜倚榻，萬事暫拋開。放空休一日，明日再重來。","形容極度放鬆攤坐的姿勢。偶爾當個沙發馬鈴薯發呆一下很解壓，但可別一路躺過頭耽誤了正事。宜適度放空｜忌懶散拖延。"],
+      [2016,9,"套路","下下","處處皆機關，步步須留心。真誠才是道，套路難久長。","指精心設計的圈套或固定模式。小心別落入別人的話術陷阱，自己對人也要少一點算計、多一點真誠。宜真誠以待｜忌耍弄心機。"],
+      [2016,10,"藍瘦，香菇","下下","心頭微酸楚，孤影倍覺寒。傾訴尋親友，明朝花自開。","「難受，想哭」的諧音。如果今天覺得委屈或低落，不用硬裝堅強，找個信賴的朋友聊聊就會好很多。宜找人傾訴｜忌悶在心裡。"],
+
+      // === 2015 ===
+      [2015,1,"獲得感","上上","付出終有報，實惠落袋安。心頭滿足時，微笑滿人間。","指實實在在得到的收穫與滿足。努力耕耘的事情即將看到實際成果，會讓你感到非常踏實與滿足！宜驗收成果｜忌患得患失。"],
+      [2015,2,"網際網路+","上吉","傳統添新翼，跨界起風雲。萬物皆相連，處處是黃金。","各行各業與網路融合。將你原有的專長結合新的數位平台或跨域資源，能創造出 1+1>2 的效果。宜跨界整合｜忌單打獨鬥。"],
+      [2015,3,"顏值","上吉","門面先打理，神采自飛揚。內外皆端正，人見自生香。","指外貌與精神面貌。今天稍微花點心思整理儀容、打起精神，好的外表形象會為你帶來好人緣與自信。宜打理儀表｜忌邋遢隨便。"],
+      [2015,4,"寶寶","中平","偶爾撒個嬌，示弱亦無妨。心裡住孩童，世界少些傷。","網路流行的自稱，帶有撒嬌調侃意味。面對太硬的僵局，適時放軟身段、幽默賣個乖反而能化險為夷。宜柔軟身段｜忌硬碰硬。"],
+      [2015,5,"創客","上吉","妙想變實物，敢為天下先。動手去創造，驚喜在眼前。","把創意轉化為現實的實踐者。腦袋裡的點子別只停在想，現在就是動手做出第一個原型的好時機。宜動手創造｜忌空談理想。"],
+      [2015,6,"腦洞大開","上吉","奇思如泉湧，打破舊天窗。想像無邊界，妙計自然彰。","指想像力極為豐富、突破常規。傳統做法行不通時，試著大膽想像最瘋狂的方案，往往藏著破局妙計！宜創意發想｜忌思想僵化。"],
+      [2015,7,"任性","中平","率性隨心意，痛快一時晴。小事可任性，大事須三思。","放任自己的性子行事。小確幸可以偶爾任性一下，但牽涉金錢、感情或重要決定時，千萬要冷靜三思。宜偶爾隨心｜忌重大決定衝動。"],
+      [2015,8,"剁手黨","下下","購物車滿載，結帳一時爽。帳單來敲門，悔不當初狂。","指沉迷網購消費的群體。今天財庫有點漏風！打開購物車前請先默念「我不需要」，守住荷包最重要。宜理性消費｜忌熬夜網購。"],
+      [2015,9,"網紅","中吉","一朝成焦點，聚光燈下忙。熱度難常在，實力保長康。","網路紅人。短期內容易得到關注或讚美，趁勢建立長久口碑與真本事，才不會只是曇花一現。宜展現特色｜忌迷失於讚美。"],
+      [2015,10,"主要看氣質","上吉","皮相雖悅目，氣質更長存。腹中有詩書，舉止自出塵。","比外表更重要的是內在修養與氣度。保持從容不迫的姿態與內在涵養，你的氣質自會替你說話。宜充實內在｜忌膚淺浮誇。"],
+
+      // === 2014 ===
+      [2014,1,"頂層設計","上吉","高處觀全局，謀定而後動。藍圖繪分明，執行方不亂。","從全局視角進行統籌規劃。做事之前先站高一點看清整體脈絡，擬定好大方向再動手，事半功倍。宜全局規劃｜忌盲目瞎忙。"],
+      [2014,2,"新常態","中吉","昔日波濤過，如今成日常。適應新節奏，平穩致遠方。","從高速波動轉入平穩持續的新階段。環境已經改變，接受眼前的「新常態」並調整期待，心就安了。宜適應節奏｜忌留戀過去。"],
+      [2014,3,"打虎拍蠅","中吉","除弊須徹底，大小莫輕饒。清理煩心事，前路自清朗。","徹底清除大小隱患。生活或工作中有些拖延已久的大小毛病或壞習慣，今天最適合一口氣清理乾淨！宜整頓除弊｜忌姑息養奸。"],
+      [2014,4,"斷崖式","下下","變化太陡峭，防範要及時。留好安全墊，處變不驚之。","形容大幅度急劇下降。近期做任何計畫都要預留備案（Plan B），注意天氣、體力或市場的突然變化。宜預留後路｜忌全押單邊。"],
+      [2014,5,"你懂的","中平","盡在不言中，默契心領會。話留三分餘，含蓄更有味。","心照不宣的微妙默契。有些事不必非得當面說破，給彼此留一點台階與空間，反而好辦事。宜點到為止｜忌打破砂鍋問到底。"],
+      [2014,6,"斷捨離","上吉","捨去無用物，斷開繁瑣情。空間騰出來，好運始能行。","斷絕不必要的事物，捨棄多餘物品與執念。今天抽空整理房間或清理手機相簿，心情與運勢都會瞬間清爽！宜整理清空｜忌堆積執念。"],
+      [2014,7,"失聯","下下","音訊忽中斷，牽掛在心頭。主動報平安，莫教親友憂。","失去聯繫。提醒你別因為忙碌就疏於聯繫重要的人，也記得檢查重要訊息與約定有沒有漏接。宜主動聯絡｜忌已讀不回。"],
+      [2014,8,"神器","上吉","工欲善其事，必先利其器。得此好幫手，千難化作易。","效率極高的好用工具。今天很適合尋找或升級你的工作／生活輔助工具，找到對的「神器」能省一半時間。宜善用工具｜忌蠻幹苦撐。"],
+      [2014,9,"高大上","上吉","格局既宏大，格調亦非凡。追求高品質，自有貴人攀。","高端大氣上檔次。把標準拉高一點，注重細節與質感，你吸引到的合作與機會也會跟著升級。宜提升格局｜忌敷衍將就。"],
+      [2014,10,"萌萌噠","上吉","可愛能融冰，純真最動人。保持好心情，處處遇溫存。","形容非常可愛、讓人心情愉快。對世界保持一點童心與可愛的善意，大家對你也會特別溫柔喔。宜保持可愛｜忌板起臉孔。"],
+
+      // === 2013 ===
+      [2013,1,"中國夢","上上","心懷大願景，步步築康莊。只要堅持走，夢想終成雙。","對美好未來的共同願景與追求。把你心中的夢想寫下來吧，現在正是一步步實現它的起點。宜勇敢追夢｜忌妄自菲薄。"],
+      [2013,2,"光盤","中吉","粒粒皆辛苦，惜福方聚財。節約不浪費，福報自然來。","節約糧食與資源的環保行為。懂得珍惜眼前擁有的一切資源，不浪費時間與金錢，財庫就會越來越穩。宜惜福節約｜忌鋪張浪費。"],
+      [2013,3,"倒逼","中平","外力逼轉型，危機變轉機。不經這番壓，難見真能力。","由外部壓力促使內部不得不改變。眼前的催促或困境雖然讓人不舒服，但正是逼出你潛能、促成升級的契機。宜化壓力為動力｜忌消極逃避。"],
+      [2013,4,"逆襲","上上","莫欺少年窮，時來必翻盤。低谷蓄滿力，一飛沖雲端。","在逆境中強勢翻轉局勢！目前看似居於劣勢沒關係，你正處於「逆襲劇本」的起飛前夕，穩住就能翻盤！宜絕地反擊｜忌自我放棄。"],
+      [2013,5,"微××","中吉","小處見天地，微處可生春。積微能成著，細水長流深。","指微小卻無所不在的事物（如微公益、微信）。別小看一次微小的善舉、一點微小的進步，累積起來威力驚人。宜積少成多｜忌好大喜功。"],
+      [2013,6,"大V","上吉","一言九鼎重，聲望日漸高。影響力既大，言行須謹慎。","擁有廣泛影響力的意見領袖。你在朋友圈或團隊中說話很有份量，多說正向有建設性的話會更得人心。宜善用影響力｜忌輕率發言。"],
+      [2013,7,"女漢子","上吉","巾幗不讓鬚，獨立又堅強。自己撐片天，活得最漂亮。","獨立自信、做事乾脆不矯情。這支籤稱讚你的獨立與韌性，靠自己雙手打拚出來的成果最閃耀！宜獨立自信｜忌過度依賴。"],
+      [2013,8,"土豪","上吉","財源廣進時，出手亦大方。莫作暴發戶，有品更輝煌。","形容財力雄厚。近期財運不錯或有額外進帳的機會，記得把錢花在刀口與值得的人身上。宜大方得體｜忌炫富揮霍。"],
+      [2013,9,"奇葩","中平","世界多奇異，各人有各樣。見怪不怪之，心寬少煩惱。","指風格獨特或行事怪異的人事。今天可能會遇到讓你哭笑不得的人或狀況，當作開眼界，一笑置之就好。宜見怪不怪｜忌過度糾結。"],
+      [2013,10,"點讚","上吉","贈人一讚美，手留玫瑰香。肯定他人好，福氣回己方。","表達認可與支持。今天記得多給身邊努力的人一個「讚」，正能量的回饋很快就會回到你身上。宜讚美他人｜忌吝於肯定。"],
+
+      // === 2012 ===
+      [2012,1,"正能量","上上","心中住太陽，陰霾一掃光。善念引好運，處處遇良方。","健康樂觀、積極向上的力量。你自身散發出的正能量正在吸引好人好事靠近，繼續保持這份好狀態！宜樂觀正向｜忌傳播負面情緒。"],
+      [2012,2,"元芳，你怎麼看？","中平","獨思難周全，問策於良友。集思廣益後，迷霧自散開。","源自電視劇名台詞，意指徵詢他人意見。遇到拿不定主意的事，別自己瞎猜，找信任的朋友聊聊吧！宜多方諮詢｜忌閉門猜疑。"],
+      [2012,3,"舌尖上","上吉","人間好滋味，一飯慰平生。今日宜加菜，飽暖百事興。","對美食與生活滋味的熱愛。吃飽了才有力氣奮鬥！今天好好吃一頓自己喜歡的美食，心情立刻滿血復活。宜享受美食｜忌虧待腸胃。"],
+      [2012,4,"躺著也中槍","下下","無端是非來，平白受牽連。今日宜低調，莫往是非站。","莫名其妙被無端牽連。今天出門或群組發言多留神，容易無辜背鍋或捲入別人的情緒風波，少說話最安全。宜低調閃避｜忌多管閒事。"],
+      [2012,5,"高富帥","上吉","內外兼修好，才貌兩相宜。自信步履穩，貴人自相隨。","各方面條件優秀的象徵。提升自己的專業高度、財富底氣與儀態風度，自然能贏得青睞。宜全方位提升｜忌只看表象。"],
+      [2012,6,"中國式","中平","眾人皆如此，習俗有根源。好的須保留，陋習當改弦。","帶有鮮明社會群體特徵的現象。面對某些集體習慣或壓力，懂得分辨哪些值得堅持、哪些該勇敢說不。宜擇善固執｜忌盲目從眾。"],
+      [2012,7,"壓力山大","下下","重擔壓雙肩，難免氣息喘。適時卸包袱，山大亦能平。","諧音亞歷山大，形容壓力極大。別把所有責任都攬在自己身上，適度拒絕並找方法釋放壓力！宜適度減壓｜忌死撐不說。"],
+      [2012,8,"讚","上吉","好事得稱許，口碑漸傳揚。再接再厲行，更上一層樓。","表示非常出色、值得肯定。你最近做的決定或作品很讚！給自己一個肯定，繼續大步往前走。宜自信前行｜忌自我懷疑。"],
+      [2012,9,"最美","上上","善行顯高貴，心美勝容顏。一念慈悲起，天地皆為寬。","源自讚揚平凡善舉的「最美」人物。善良與真誠是最打動人心的光芒，你心裡的那份溫暖就是最美風景。宜心存善念｜忌冷眼旁觀。"],
+      [2012,10,"接地氣","上吉","莫飄雲端上，踏實走泥途。貼近真實處，根深葉自茂。","貼近普通人生活與實際需求。想法再宏大，也要符合現實需求、聽懂別人的語言，才能真正落地生根。宜務實接地氣｜忌空中樓閣。"],
+
+      // === 2011 ===
+      [2011,1,"親","上吉","一聲親切喚，拉近萬里心。和氣能生財，貴人正在鄰。","電商平台興起的親切稱呼。人與人之間多一點溫暖友善的問候，原本陌生的關係也能變得親近好說話。宜和氣待人｜忌語氣生硬。"],
+      [2011,2,"傷不起","下下","心軟防禦薄，小事亦受傷。學會建邊界，護好自家心。","形容承受不起打擊或太脆弱。近期情緒承受力較低，別太把別人的無心之言往心裡去，保護好自己的心情。宜建立心理邊界｜忌玻璃心自憐。"],
+      [2011,3,"Hold住","上吉","亂局臨眼前，穩住莫驚慌。從容掌大局，轉危為安康。","掌控住、保持冷靜鎮定。不管場面多混亂、事情多緊急，深呼吸告訴自己「我能 hold 住」，你就真的能搞定！宜沉著冷靜｜忌手忙腳亂。"],
+      [2011,4,"我反正信了","中平","世事真假多，信與不信間。保持清醒眼，別被話術牽。","對說詞半信半疑的調侃。聽到太美好或太離譜的消息時，心裡留個底、多觀察證據，別輕易全盤照單全收。宜獨立判斷｜忌盲目輕信。"],
+      [2011,5,"坑爹","下下","表面看似好，實則藏陷阱。簽約做決定，再三要看清。","指被欺騙、結果不如預期。近期要特別防範不靠譜的承諾與隱藏風險，重要決定多問一個人的意見！宜謹慎防坑｜忌輕率答應。"],
+      [2011,6,"賣萌","上吉","偶爾露嬌憨，化解百般愁。幽默過一關，不必太嚴肅。","裝可愛、緩和氣氛。生活中別總繃著一張嚴肅的臉，偶爾用可愛幽默的方式撒嬌溝通，事情反而好解決。宜幽默柔軟｜忌一板一眼。"],
+      [2011,7,"吐槽","中平","不吐不快時，笑談解心結。調侃須有度，切莫傷和氣。","用幽默方式抱怨或指出槽點。心裡有不滿找好友適度吐槽紓壓很有效，但記得對事不對人，別傷了彼此感情。宜幽默解壓｜忌尖酸刻薄。"],
+      [2011,8,"氣場","上吉","內修自有韻，行止皆從容。氣場強大處，萬事自朝宗。","綜合氣質、學識與修養展現的魅力。真正的氣場不是靠吼出來的，而是來自內在的篤定與實力，抬頭挺胸走出去吧！宜自信大方｜忌氣餒退縮。"],
+      [2011,9,"悲催","下下","時運偶小滯，諸事略費神。莫怨運氣背，熬過即轉晴。","形容有些倒楣無奈。如果今天覺得諸事不太順，別急著硬拚，早點回家休息，明天就會翻篇轉運！宜養精蓄銳｜忌強行折騰。"],
+      [2011,10,"忐忑","中平","心如小鹿撞，起伏難安寧。與其空焦慮，不如先動身。","心神不定、七上八下。等待結果前的忐忑最折磨人，找點實際的事情做分散注意力，結果往往比你想的好！宜轉移注意｜忌坐立難安。"]
+    ];
+
+    // 初始化年份選單
+    const yearFilter = document.getElementById('yearFilter');
+    const dexYearSelect = document.getElementById('dexYearSelect');
+    for (let y = 2026; y >= 2011; y--) {
+      const opt1 = new Option(`${y} 年十大流行語（10 籤）`, y);
+      const opt2 = new Option(`${y} 年`, y);
+      yearFilter.add(opt1);
+      dexYearSelect.add(opt2);
+    }
+
+    let currentSlip = null;
+    let currentIndex = -1;
+    let historyItems = JSON.parse(localStorage.getItem('ywjz_history') || '[]');
+
+    const wishInput = document.getElementById('wishInput');
+    const tubeWrap = document.getElementById('tubeWrap');
+    const drawBtn = document.getElementById('drawBtn');
+    const resultSection = document.getElementById('resultSection');
+    const bweiBox = document.getElementById('bweiBox');
+
+    // 快捷問題標籤
+    document.querySelectorAll('.tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wishInput.value = btn.dataset.wish;
+      });
+    });
+
+    // 抽籤主邏輯
+    function drawFortune() {
+      const selectedYear = yearFilter.value;
+      const pool = FORTUNES.map((item, idx) => ({ item, idx }))
+        .filter(x => selectedYear === 'all' || String(x.item[0]) === selectedYear);
+
+      drawBtn.disabled = true;
+      drawBtn.textContent = '誠心感應中...';
+      tubeWrap.classList.add('shaking');
+      bweiBox.classList.remove('show');
+
+      setTimeout(() => {
+        tubeWrap.classList.remove('shaking');
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        showSlip(chosen.idx, wishInput.value.trim());
+        saveHistory(chosen.idx);
+        drawBtn.disabled = false;
+        drawBtn.textContent = '誠心搖籤';
+      }, 950);
+    }
+
+    function showSlip(index, wishText = '') {
+      currentIndex = index;
+      const [year, rank, word, luck, poem, explain] = FORTUNES[index];
+      currentSlip = { index, year, rank, word, luck, poem, explain, wishText };
+
+      const slipNumber = String(index + 1).padStart(3, '0');
+      document.getElementById('slipMeta').textContent = `第 ${slipNumber} 籤 · ${year} 年度榜單第 ${rank} 名`;
+
+      const badge = document.getElementById('luckBadge');
+      badge.textContent = `${luck}籤`;
+      badge.className = `luck-badge luck-${luck}`;
+
+      const wishEcho = document.getElementById('wishEcho');
+      if (wishText) {
+        wishEcho.style.display = 'block';
+        wishEcho.textContent = `🙏 所求之事：「${wishText}」`;
+      } else {
+        wishEcho.style.display = 'none';
+      }
+
+      document.getElementById('buzzwordYear').textContent = `《咬文嚼字》${year} 年度流行語`;
+      document.getElementById('buzzwordTitle').textContent = word;
+
+      // 四句分行顯示
+      const formattedPoem = poem
+        .replace(/([，。])/g, '$1\n')
+        .trim()
+        .split('\n')
+        .map(line => `<div>${line}</div>`)
+        .join('');
+      document.getElementById('poemLines').innerHTML = formattedPoem;
+      document.getElementById('explainText').textContent = explain;
+
+      bweiBox.classList.remove('show');
+      resultSection.classList.add('active');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // 擲筊互動
+    document.getElementById('bweiBtn').addEventListener('click', () => {
+      const r = Math.random();
+      let html = '';
+      if (r < 0.55) {
+        html = '🌔🌘 <strong>【聖筊】</strong>一正一反！時代神明點頭首肯，此籤正是給您的靈驗指引！';
+      } else if (r < 0.8) {
+        html = '🌔🌔 <strong>【笑筊】</strong>兩面皆陽！神明會心一笑，意指答案其實早就在您心中，放輕鬆即可。';
+      } else {
+        html = '🌘🌘 <strong>【陰筊】</strong>兩面皆陰！神明提醒您再沉澱思索一下，或換個具體問題重新求籤。';
+      }
+      bweiBox.innerHTML = html;
+      bweiBox.classList.add('show');
+    });
+
+    // 複製文字
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!currentSlip) return;
+      const s = currentSlip;
+      const text = [
+        `🏮【時代語籤｜《咬文嚼字》靈籤館】`,
+        `📜 第 ${String(s.index + 1).padStart(3, '0')} 籤（${s.year}年 Top${s.rank}）｜${s.luck}籤`,
+        s.wishText ? `🙏 所求：${s.wishText}` : '',
+        `✨ 年度熱詞：【${s.word}】`,
+        `📖 籤詩：${s.poem}`,
+        `💡 解籤：${s.explain}`
+      ].filter(Boolean).join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('已複製籤詩內容，快去分享吧！');
+      } catch {
+        alert('複製失敗，請手動選取複製。');
+      }
+    });
+
+    // 下載 Canvas 圖卡
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (!currentSlip) return;
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const s = currentSlip;
+
+      // 背景紙張
+      ctx.fillStyle = '#f6efe2';
+      ctx.fillRect(0, 0, 800, 1060);
+
+      // 外紅雙框
+      ctx.strokeStyle = '#a93226';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(32, 32, 736, 996);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(46, 46, 708, 968);
+
+      // 標題
+      ctx.fillStyle = '#7b241c';
+      ctx.font = 'bold 34px "Noto Serif TC", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('時代語籤｜《咬文嚼字》靈籤館', 400, 110);
+
+      ctx.fillStyle = '#6b5e58';
+      ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+      ctx.fillText(`第 ${String(s.index + 1).padStart(3, '0')} 籤  ·  ${s.year} 年度十大流行語第 ${s.rank} 名`, 400, 155);
+
+      // 吉凶標籤
+      ctx.fillStyle = '#a93226';
+      ctx.fillRect(320, 185, 160, 52);
+      ctx.fillStyle = '#ffeaa7';
+      ctx.font = 'bold 28px "Noto Serif TC", serif';
+      ctx.fillText(`${s.luck}籤`, 400, 221);
+
+      // 流行語主框
+      ctx.fillStyle = '#fffaf0';
+      ctx.fillRect(90, 270, 620, 190);
+      ctx.strokeStyle = '#c69738';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(90, 270, 620, 190);
+
+      ctx.fillStyle = '#241e1c';
+      const wordFontSize = s.word.length > 10 ? 34 : (s.word.length > 5 ? 46 : 64);
+      ctx.font = `900 ${wordFontSize}px "Noto Serif TC", serif`;
+      wrapCenteredText(ctx, s.word, 400, s.word.length > 12 ? 345 : 380, 560, wordFontSize + 14);
+
+      // 籤詩區
+      ctx.fillStyle = '#7b241c';
+      ctx.font = 'bold 34px "Noto Serif TC", serif';
+      const lines = s.poem.replace(/([，。])/g, '$1\n').trim().split('\n');
+      lines.forEach((line, i) => {
+        ctx.fillText(line, 400, 535 + i * 54);
+      });
+
+      // 分隔線
+      ctx.strokeStyle = '#d8c7ab';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(100, 755);
+      ctx.lineTo(700, 755);
+      ctx.stroke();
+
+      // 解籤文字
+      ctx.fillStyle = '#241e1c';
+      ctx.textAlign = 'left';
+      ctx.font = '24px "Noto Sans TC", sans-serif';
+      wrapLeftText(ctx, `【解籤指引】${s.explain}`, 95, 810, 610, 38);
+
+      // 頁尾
+      ctx.fillStyle = '#8b7d75';
+      ctx.textAlign = 'center';
+      ctx.font = '18px "Noto Sans TC", sans-serif';
+      ctx.fillText('2011–2026 時代詞彙典藏  ·  以流行語為鏡，見證歲月與心境', 400, 985);
+
+      const link = document.createElement('a');
+      link.download = `時代語籤_${s.year}_${s.word}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    function wrapCenteredText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = '';
+      let currY = y;
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, currY);
+          line = ch;
+          currY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, x, currY);
+    }
+
+    function wrapLeftText(ctx, text, x, y, maxWidth, lineHeight) {
+      let line = '';
+      let currY = y;
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, currY);
+          line = ch;
+          currY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, x, currY);
+    }
+
+    // 歷史紀錄
+    function saveHistory(idx) {
+      historyItems = [idx, ...historyItems.filter(i => i !== idx)].slice(0, 10);
+      localStorage.setItem('ywjz_history', JSON.stringify(historyItems));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const panel = document.getElementById('historyPanel');
+      const list = document.getElementById('historyList');
+      if (!historyItems.length) {
+        panel.style.display = 'none';
+        return;
+      }
+      panel.style.display = 'block';
+      list.innerHTML = '';
+      historyItems.forEach(idx => {
+        const [year, , word, luck] = FORTUNES[idx];
+        const chip = document.createElement('button');
+        chip.className = 'history-chip';
+        chip.textContent = `${year}·${word}（${luck}）`;
+        chip.addEventListener('click', () => showSlip(idx, wishInput.value.trim()));
+        list.appendChild(chip);
+      });
+    }
+
+    // 160 籤全圖鑑 Modal
+    const dexModal = document.getElementById('dexModal');
+    const dexBody = document.getElementById('dexBody');
+    const dexSearch = document.getElementById('dexSearch');
+
+    function renderDex() {
+      const q = dexSearch.value.trim().toLowerCase();
+      const y = dexYearSelect.value;
+      dexBody.innerHTML = '';
+
+      FORTUNES.forEach((item, idx) => {
+        const [year, rank, word, luck, poem, explain] = item;
+        if (y !== 'all' && String(year) !== y) return;
+        if (q && !(word + poem + explain + year).toLowerCase().includes(q)) return;
+
+        const div = document.createElement('div');
+        div.className = 'dex-item';
+        div.innerHTML = `
+          <div class="dex-top">
+            <span>${year} 年 Top ${rank}</span>
+            <span>${luck}籤</span>
+          </div>
+          <div class="dex-word">${word}</div>
+        `;
+        div.addEventListener('click', () => {
+          dexModal.classList.remove('open');
+          showSlip(idx, wishInput.value.trim());
+        });
+        dexBody.appendChild(div);
+      });
+    }
+
+    document.getElementById('openDexBtn').addEventListener('click', () => {
+      renderDex();
+      dexModal.classList.add('open');
+    });
+    document.getElementById('closeDexBtn').addEventListener('click', () => dexModal.classList.remove('open'));
+    dexModal.addEventListener('click', (e) => {
+      if (e.target === dexModal) dexModal.classList.remove('open');
+    });
+    dexSearch.addEventListener('input', renderDex);
+    dexYearSelect.addEventListener('change', renderDex);
+
+    drawBtn.addEventListener('click', drawFortune);
+    document.getElementById('redrawBtn').addEventListener('click', drawFortune);
+
+    renderHistory();
+  </script>
+</body>
+</html>
